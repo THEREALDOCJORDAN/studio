@@ -2,7 +2,8 @@
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Search } from 'lucide-react';
+import React from 'react';
 
 const collections = ['ALKAMI', "CALI DIVA'S CLUB", 'SKID ROW JOE'];
 const productTypes = [
@@ -16,10 +17,19 @@ const productTypes = [
 
 export function ProductDesignPage() {
     const router = useRouter();
+    const [searchTerm, setSearchTerm] = React.useState('');
 
     const handleNext = () => {
         router.push('/design-studio');
     }
+
+    const filteredProductTypes = React.useMemo(() => {
+        if (!searchTerm) {
+            return productTypes;
+        }
+        return productTypes.filter(product => product.name.toLowerCase().includes(searchTerm.toLowerCase()));
+    }, [searchTerm]);
+
   return (
     <div
       className="relative flex size-full min-h-screen flex-col bg-[#111418] dark justify-between group/design-root overflow-x-hidden"
@@ -30,6 +40,25 @@ export function ProductDesignPage() {
                 <ArrowLeft />
             </Button>
           <h2 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Product Selection</h2>
+        </div>
+        <div className="px-4 py-3">
+          <label className="flex flex-col min-w-40 h-12 w-full">
+            <div className="flex w-full flex-1 items-stretch rounded-lg h-full">
+              <div
+                className="text-[#9cabba] flex border-none bg-[#283039] items-center justify-center pl-4 rounded-l-lg border-r-0"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path>
+                </svg>
+              </div>
+              <input
+                placeholder="Search product types"
+                className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border-none bg-[#283039] focus:border-none h-full placeholder:text-[#9cabba] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+            </div>
+          </label>
         </div>
         <h2 className="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Select Collection</h2>
         <div className="flex flex-wrap gap-3 p-4">
@@ -45,7 +74,7 @@ export function ProductDesignPage() {
         </div>
         <h2 className="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Select Product Type</h2>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-3 p-4">
-            {productTypes.map(type => (
+            {filteredProductTypes.map(type => (
                  <div key={type.name} className="flex flex-col gap-3 pb-3">
                     <div className="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" style={{backgroundImage: `url("${type.img}")`}}></div>
                     <p className="text-white text-base font-medium leading-normal">{type.name}</p>
