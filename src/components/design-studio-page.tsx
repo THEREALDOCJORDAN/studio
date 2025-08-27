@@ -12,7 +12,7 @@ export function DesignStudioPage() {
         router.push('/finalize-product');
     }
 
-    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Flip H', 'Flip V', 'Explore'];
+    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Explore'];
 
     return (
         <div
@@ -56,6 +56,21 @@ export function DesignStudioPage() {
                             className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
                         />
                     </label>
+                </div>
+                <div className="@container">
+                  <div className="relative flex w-full flex-col items-start justify-between gap-3 p-4 @[480px]:flex-row @[480px]:items-center">
+                    <div className="flex w-full shrink-[3] items-center justify-between">
+                      <p className="text-white text-base font-medium leading-normal">Opacity</p>
+                      <p className="text-white text-sm font-normal leading-normal @[480px]:hidden">100%</p>
+                    </div>
+                    <div className="flex h-4 w-full items-center gap-4">
+                      <div className="flex h-1 flex-1 rounded-sm bg-[#3b4754]">
+                        <div className="h-full w-[32%] rounded-sm bg-white"></div>
+                        <div className="relative"><div className="absolute -left-2 -top-1.5 size-4 rounded-full bg-white"></div></div>
+                      </div>
+                      <p className="text-white text-sm font-normal leading-normal hidden @[480px]:block">100%</p>
+                    </div>
+                  </div>
                 </div>
             </div>
 
