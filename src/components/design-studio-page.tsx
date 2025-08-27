@@ -6,13 +6,13 @@ import { useState } from 'react';
 
 export function DesignStudioPage() {
     const router = useRouter();
-    const [activeTab, setActiveTab] = useState('Shadow');
+    const [activeTab, setActiveTab] = useState('Text');
 
     const handleCreate = () => {
         router.push('/finalize-product');
     }
 
-    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Shadow', 'Explore'];
+    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Explore', 'Curvature'];
     
     return (
         <div
@@ -50,75 +50,82 @@ export function DesignStudioPage() {
                     </div>
                 </div>
 
-                {activeTab === 'Shadow' && (
+                {activeTab === 'Text' && (
+                    <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+                        <label className="flex flex-col min-w-40 flex-1">
+                            <input
+                                placeholder="Enter text"
+                                className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
+                            />
+                        </label>
+                    </div>
+                )}
+                
+                {activeTab === 'Curvature' && (
                     <>
                         <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
                             <label className="flex flex-col min-w-40 flex-1">
                                 <input
-                                    placeholder="Shadow Color"
-                                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
+                                placeholder="Enter text"
+                                className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
                                 />
                             </label>
                         </div>
-                        <div className="@container">
-                            <div className="relative flex w-full flex-col items-start justify-between gap-3 p-4 @[480px]:flex-row @[480px]:items-center">
-                                <div className="flex w-full shrink-[3] items-center justify-between">
-                                    <p className="text-white text-base font-medium leading-normal">Opacity</p>
-                                    <p className="text-white text-sm font-normal leading-normal @[480px]:hidden">50</p>
-                                </div>
-                                <div className="flex h-4 w-full items-center gap-4">
-                                    <div className="flex h-1 flex-1 rounded-sm bg-[#3b4754]">
-                                        <div className="h-full w-[50%] rounded-sm bg-white"></div>
-                                        <div className="relative"><div className="absolute -left-2 -top-1.5 size-4 rounded-full bg-white"></div></div>
-                                    </div>
-                                    <p className="text-white text-sm font-normal leading-normal hidden @[480px]:block">50</p>
-                                </div>
-                            </div>
+                        <h3 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Curvature Effect</h3>
+                        <div className="flex flex-wrap gap-3 p-4">
+                        <label
+                            className="text-sm font-medium leading-normal flex items-center justify-center rounded-lg border border-[#3b4754] px-4 h-11 text-white has-[:checked]:border-[3px] has-[:checked]:px-3.5 has-[:checked]:border-[#0d80f2] relative cursor-pointer"
+                        >
+                            Arc
+                            <input type="radio" className="invisible absolute" name="curvature-effect" />
+                        </label>
+                        <label
+                            className="text-sm font-medium leading-normal flex items-center justify-center rounded-lg border border-[#3b4754] px-4 h-11 text-white has-[:checked]:border-[3px] has-[:checked]:px-3.5 has-[:checked]:border-[#0d80f2] relative cursor-pointer"
+                        >
+                            Circle Segment
+                            <input type="radio" className="invisible absolute" name="curvature-effect" />
+                        </label>
+                        <label
+                            className="text-sm font-medium leading-normal flex items-center justify-center rounded-lg border border-[#3b4754] px-4 h-11 text-white has-[:checked]:border-[3px] has-[:checked]:px-3.5 has-[:checked]:border-[#0d80f2] relative cursor-pointer"
+                        >
+                            Wave
+                            <input type="radio" className="invisible absolute" name="curvature-effect" />
+                        </label>
+                        <label
+                            className="text-sm font-medium leading-normal flex items-center justify-center rounded-lg border border-[#3b4754] px-4 h-11 text-white has-[:checked]:border-[3px] has-[:checked]:px-3.5 has-[:checked]:border-[#0d80f2] relative cursor-pointer"
+                        >
+                            Custom
+                            <input type="radio" className="invisible absolute" name="curvature-effect" />
+                        </label>
                         </div>
                         <div className="@container">
-                            <div className="relative flex w-full flex-col items-start justify-between gap-3 p-4 @[480px]:flex-row @[480px]:items-center">
-                                <div className="flex w-full shrink-[3] items-center justify-between">
-                                    <p className="text-white text-base font-medium leading-normal">Horizontal Offset</p>
-                                    <p className="text-white text-sm font-normal leading-normal @[480px]:hidden">5</p>
-                                </div>
-                                <div className="flex h-4 w-full items-center gap-4">
-                                    <div className="flex h-1 flex-1 rounded-sm bg-[#3b4754]">
-                                        <div className="h-full w-[50%] rounded-sm bg-white"></div>
-                                        <div className="relative"><div className="absolute -left-2 -top-1.5 size-4 rounded-full bg-white"></div></div>
-                                    </div>
-                                    <p className="text-white text-sm font-normal leading-normal hidden @[480px]:block">5</p>
-                                </div>
+                        <div className="relative flex w-full flex-col items-start justify-between gap-3 p-4 @[480px]:flex-row @[480px]:items-center">
+                            <div className="flex w-full shrink-[3] items-center justify-between">
+                            <p className="text-white text-base font-medium leading-normal">Degree of Curvature</p>
+                            <p className="text-white text-sm font-normal leading-normal @[480px]:hidden">50</p>
+                            </div>
+                            <div className="flex h-4 w-full items-center gap-4">
+                            <div className="flex h-1 flex-1 rounded-sm bg-[#3b4754]">
+                                <div className="h-full w-[50%] rounded-sm bg-white"></div>
+                                <div className="relative"><div className="absolute -left-2 -top-1.5 size-4 rounded-full bg-white"></div></div>
+                            </div>
+                            <p className="text-white text-sm font-normal leading-normal hidden @[480px]:block">50</p>
                             </div>
                         </div>
-                        <div className="@container">
-                            <div className="relative flex w-full flex-col items-start justify-between gap-3 p-4 @[480px]:flex-row @[480px]:items-center">
-                                <div className="flex w-full shrink-[3] items-center justify-between">
-                                    <p className="text-white text-base font-medium leading-normal">Vertical Offset</p>
-                                    <p className="text-white text-sm font-normal leading-normal @[480px]:hidden">5</p>
-                                </div>
-                                <div className="flex h-4 w-full items-center gap-4">
-                                    <div className="flex h-1 flex-1 rounded-sm bg-[#3b4754]">
-                                        <div className="h-full w-[50%] rounded-sm bg-white"></div>
-                                        <div className="relative"><div className="absolute -left-2 -top-1.5 size-4 rounded-full bg-white"></div></div>
-                                    </div>
-                                    <p className="text-white text-sm font-normal leading-normal hidden @[480px]:block">5</p>
-                                </div>
-                            </div>
                         </div>
-                        <div className="@container">
-                            <div className="relative flex w-full flex-col items-start justify-between gap-3 p-4 @[480px]:flex-row @[480px]:items-center">
-                                <div className="flex w-full shrink-[3] items-center justify-between">
-                                    <p className="text-white text-base font-medium leading-normal">Blur Radius</p>
-                                    <p className="text-white text-sm font-normal leading-normal @[480px]:hidden">10</p>
-                                </div>
-                                <div className="flex h-4 w-full items-center gap-4">
-                                    <div className="flex h-1 flex-1 rounded-sm bg-[#3b4754]">
-                                        <div className="h-full w-[50%] rounded-sm bg-white"></div>
-                                        <div className="relative"><div className="absolute -left-2 -top-1.5 size-4 rounded-full bg-white"></div></div>
-                                    </div>
-                                    <p className="text-white text-sm font-normal leading-normal hidden @[480px]:block">10</p>
-                                </div>
-                            </div>
+                        <div className="flex flex-wrap gap-3 p-4">
+                        <label
+                            className="text-sm font-medium leading-normal flex items-center justify-center rounded-lg border border-[#3b4754] px-4 h-11 text-white has-[:checked]:border-[3px] has-[:checked]:px-3.5 has-[:checked]:border-[#0d80f2] relative cursor-pointer"
+                        >
+                            Clockwise
+                            <input type="radio" className="invisible absolute" name="curvature-direction" />
+                        </label>
+                        <label
+                            className="text-sm font-medium leading-normal flex items-center justify-center rounded-lg border border-[#3b4754] px-4 h-11 text-white has-[:checked]:border-[3px] has-[:checked]:px-3.5 has-[:checked]:border-[#0d80f2] relative cursor-pointer"
+                        >
+                            Counter-Clockwise
+                            <input type="radio" className="invisible absolute" name="curvature-direction" />
+                        </label>
                         </div>
                     </>
                 )}
@@ -137,5 +144,7 @@ export function DesignStudioPage() {
                 <div className="h-5 bg-[#111418]"></div>
             </div>
         </div>
-    )
+    );
 }
+
+    
