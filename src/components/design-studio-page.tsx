@@ -7,13 +7,12 @@ import { useState } from 'react';
 export function DesignStudioPage() {
     const router = useRouter();
     const [activeTab, setActiveTab] = useState('Text');
-    const [viewMode, setViewMode] = useState('2D');
 
     const handleCreate = () => {
         router.push('/finalize-product');
     }
 
-    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Explore', 'Delete'];
+    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Explore', 'Replace'];
 
     return (
         <div
