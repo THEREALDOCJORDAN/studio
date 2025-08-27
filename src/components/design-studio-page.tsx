@@ -1,6 +1,6 @@
 
 'use client';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Type, Image as ImageIcon, Grid } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Button } from './ui/button';
@@ -41,7 +41,7 @@ export function DesignStudioPage() {
         switch (activeTab) {
             case 'Text':
                 return (
-                    <div style={{'--select-button-svg': 'url(data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724px%27 height=%2724px%27 fill=%27rgb(156,171,186)%27 viewBox=%270 0 256 256%27%3e%3cpath d=%27M181.66,170.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,212.69l42.34-42.35A8,8,0,0,1,181.66,170.34Zm-96-84.68L128,43.31l42.34,42.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,85.66Z%27%3e%3c/path%3e%3c/svg%3e)'}}>
+                    <div style={{ '--select-button-svg': 'url(data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724px%27 height=%2724px%27 fill=%27rgb(156,171,186)%27 viewBox=%270 0 256 256%27%3e%3cpath d=%27M181.66,170.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,212.69l42.34-42.35A8,8,0,0,1,181.66,170.34Zm-96-84.68L128,43.31l42.34,42.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,85.66Z%27%3e%3c/path%3e%3c/svg%3e)' }}>
                         <h2 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 text-left pb-2 pt-4">Text Editing Tool</h2>
                         <p className="text-white text-base font-normal leading-normal pb-3 pt-1 px-4">
                             Add and customize text elements to your design. Choose from a variety of fonts, styles, colors, and sizes to match the brand aesthetic.
@@ -130,7 +130,7 @@ export function DesignStudioPage() {
                 return <div className="px-4 py-3"><button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 w-full bg-[#283039] text-white text-base font-bold leading-normal tracking-[0.015em]">Upload Image</button></div>;
             case 'Patterns':
                 return (
-                    <div style={{'--select-button-svg': 'url(data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724px%27 height=%2724px%27 fill=%27rgb(156,171,186)%27 viewBox=%270 0 256 256%27%3e%3cpath d=%27M181.66,170.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,212.69l42.34-42.35A8,8,0,0,1,181.66,170.34Zm-96-84.68L128,43.31l42.34,42.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,85.66Z%27%3e%3c/path%3e%3c/svg%3e)'}}>
+                    <div style={{ '--select-button-svg': 'url(data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724px%27 height=%2724px%27 fill=%27rgb(156,171,186)%27 viewBox=%270 0 256 256%27%3e%3cpath d=%27M181.66,170.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,212.69l42.34-42.35A8,8,0,0,1,181.66,170.34Zm-96-84.68L128,43.31l42.34,42.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,85.66Z%27%3e%3c/path%3e%3c/svg%3e)' }}>
                         <h2 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 text-left pb-2 pt-4">Pattern Creation Tool</h2>
                         <p className="text-white text-base font-normal leading-normal pb-3 pt-1 px-4">
                             Design your custom pattern by manipulating cells in the grid below. Choose colors, adjust pattern size, and apply mirroring or rotation effects.
@@ -258,7 +258,36 @@ export function DesignStudioPage() {
                     </div>
                 </div>
                 {renderContent()}
+                <h2 className="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Layers</h2>
+                <div className="flex items-center gap-4 bg-[#111418] px-4 min-h-[72px] py-2">
+                    <div className="text-white flex items-center justify-center rounded-lg bg-[#283039] shrink-0 size-12">
+                        <Type />
+                    </div>
+                    <div className="flex flex-col justify-center">
+                        <p className="text-white text-base font-medium leading-normal line-clamp-1">Layer 1</p>
+                        <p className="text-[#9cabba] text-sm font-normal leading-normal line-clamp-2">Text</p>
+                    </div>
+                </div>
+                <div className="flex items-center gap-4 bg-[#111418] px-4 min-h-[72px] py-2">
+                    <div className="text-white flex items-center justify-center rounded-lg bg-[#283039] shrink-0 size-12">
+                        <ImageIcon />
+                    </div>
+                    <div className="flex flex-col justify-center">
+                        <p className="text-white text-base font-medium leading-normal line-clamp-1">Layer 2</p>
+                        <p className="text-[#9cabba] text-sm font-normal leading-normal line-clamp-2">Image</p>
+                    </div>
+                </div>
+                <div className="flex items-center gap-4 bg-[#111418] px-4 min-h-[72px] py-2">
+                    <div className="text-white flex items-center justify-center rounded-lg bg-[#283039] shrink-0 size-12">
+                        <Grid />
+                    </div>
+                    <div className="flex flex-col justify-center">
+                        <p className="text-white text-base font-medium leading-normal line-clamp-1">Layer 3</p>
+                        <p className="text-[#9cabba] text-sm font-normal leading-normal line-clamp-2">Pattern</p>
+                    </div>
+                </div>
             </div>
+
             <div>
                 <div className="flex px-4 py-3">
                     <button
