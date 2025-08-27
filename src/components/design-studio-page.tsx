@@ -12,11 +12,23 @@ export function DesignStudioPage() {
         router.push('/finalize-product');
     }
 
-    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Explore'];
+    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Explore', 'Library'];
+    
+    const textLibraryImages = [
+        "https://lh3.googleusercontent.com/aida-public/AB6AXuB3VK7CdMLDvulEnfq2DlsXEx1Eiwf_QClXIboKCIyzuP7nYTVJY8-yU1HNO4j9Rx_pORsXH-Qsr4YTmgVejIy-gVxNsCsod1Q2ojtD4IC9VTSasfuv7_oTcfDD1icPBh_OQ7731bIFKMbEJwH--gaXQ0fJHXiRgJJJ1J7J9ZRQz-3oNGpieyyPbfnl4eQReVyR0eCMOC1btw_ac6sWn3wPVQvSQbLpLCRrY7771zeY66mDLcmYy7yzOTLmTANjn_BfI_3Ldpe9fVQ",
+        "https://lh3.googleusercontent.com/aida-public/AB6AXuCBgwicWSfr-qNUQv3Lr28DW1Sa2nCHroD-Dpg83o0aYDkGzTJIQ2moCmhGSzdUXjkRL2P_9kseAARtovzEOtiz73BK5Fd-2TZGc3JeWYQRLi08c003k2CPZKzAL6Jz_cLgh_3G7yq39ljJnZz1BcuxLGf_BVy8JasjDfyA4r5Hp9EF5XKRFj-7lxCDSVT-XnFzyuBBKa193BJjqNs7BZFmRGYKjCPc0iPtwGeXLaNmbKSMAU38APBC2c_gqRXGFr-AodOsMWX87-M",
+        "https://lh3.googleusercontent.com/aida-public/AB6AXuBnvtl6VefJYQQtGpyeQsskPgozG42moL0P9yYx1xz1q4WErQWIv6ZUPPHg2ABvgjcXrvYe0wHxh6_r9-rmA3tv9YEv_gQOrOw7_R5YpyYbh_hAVHm6CElKpgXJ1gGaVVQ_KZ5sJOpqD0kLHfWIDJVGvveug8ES-fL2NtxTMujdtrY9-kv6CK9B-IunJ2nnJJypeCm3NsI5a9nYZuVlPetdZ3LcMksPepELampCkT84rNvpAvYc9HTs0IjDn4UWhHxePUw2KlyYxTw",
+        "https://lh3.googleusercontent.com/aida-public/AB6AXuBU0tTImYVWyD_J9q446am_CuTLWjkkcHk3DqCdl3YNfhY9LnUBmGj_hpZngEnjCS8ts_rsmIorMsQeszMdbmWJ9hVVJE3_eUiKj4n1G87jMA57co4hjllpFb3L_J07lknyQoeqcm3seyY7Ii0lKIXzmgQY2fPgNuSdF-fCr0cK8q9_HBUGp08k2AlEO2KZP-vrvebe5oez2tIe9LoB-lsicpCPIz4iz499n7xqEZkyGTKAFhwTHJlwIxDga-EZUl1VF2lTRfikYTA",
+        "https://lh3.googleusercontent.com/aida-public/AB6AXuB4BY_TFkMxtBiy11qCNjQTKO1ODTBaYAC5Aw-ok5uhZ6Dmq8j3CYf0sA5GdRg7asdzxlsbVF_9YogJ_eVxGYwWwSCVYn0om3dQyo9FsEszZFx4_iOJErx0R509gqimX7fX8RE1SJItnpSBktYxSSLh-_81nlQKjhM12yWz2s6BZ9_IX7w1Bht31RQcRB2UoV9hFTA7lbcwJcVRiRpUYNdaRdFKM5DpXXt55S6x-sZv83OuszX-0PXJAth8_wUNq4d9J2LeNlW7nuA",
+        "https://lh3.googleusercontent.com/aida-public/AB6AXuBjoJM75QBL3yU6cvRkwW56DfwiiEPQenTLZI-2VCnBpBdT0WPsOjnws6AKNsOzxwXQGniHchQIAsxyIkFd7YNRonDssVOvykozVMK3ankoUD6bCNM0xvBQ_NfvIbGgJ6Yx0l7Ze7pg17_hhKg6hrIpUV02iIekPgB_M97m0X2-DfQ88OFy1L4MI3NWzJliLjgX0hVaFMXb0lLdykv_2-M3Amk6WXj8F9UdfwrITRY7jm4SEkXQGselaiGRvDa6ufxWap7xYNzXzL4"
+    ];
+
+    const textLibraryCategories = ['ALKAMI', "CALI DIVA'S CLUB", 'SKID ROW JOE'];
 
     return (
         <div
             className="relative flex size-full min-h-screen flex-col bg-[#111418] dark justify-between group/design-root overflow-x-hidden"
+            style={{'--select-button-svg': `url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724px%27 height=%2724px%27 fill=%27rgb(156,171,186)%27 viewBox=%270 0 256 256%27%3e%3cpath d=%27M181.66,170.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,212.69l42.34-42.35A8,8,0,0,1,181.66,170.34Zm-96-84.68L128,43.31l42.34,42.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,85.66Z%27%3e%3c/path%3e%3c/svg%3e')`}}
         >
             <div>
                 <div className="flex items-center bg-[#111418] p-4 pb-2 justify-between">
@@ -49,6 +61,120 @@ export function DesignStudioPage() {
                         ))}
                     </div>
                 </div>
+                <h2 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 text-left pb-2 pt-4">Text Editing Tool</h2>
+                <p className="text-white text-base font-normal leading-normal pb-3 pt-1 px-4">
+                  Add and customize text elements to your design. Choose from a variety of fonts, styles, colors, and sizes to match the brand aesthetic.
+                </p>
+                <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+                  <label className="flex flex-col min-w-40 flex-1">
+                    <p className="text-white text-base font-medium leading-normal pb-2">Font Style</p>
+                    <select
+                      className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
+                    >
+                      <option value="one"></option>
+                      <option value="two">two</option>
+                      <option value="three">three</option>
+                    </select>
+                  </label>
+                </div>
+                <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+                  <label className="flex flex-col min-w-40 flex-1">
+                    <p className="text-white text-base font-medium leading-normal pb-2">Text Style</p>
+                    <select
+                      className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
+                    >
+                      <option value="one"></option>
+                      <option value="two">two</option>
+                      <option value="three">three</option>
+                    </select>
+                  </label>
+                </div>
+                <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+                  <label className="flex flex-col min-w-40 flex-1">
+                    <p className="text-white text-base font-medium leading-normal pb-2">Text Color</p>
+                    <select
+                      className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
+                    >
+                      <option value="one"></option>
+                      <option value="two">two</option>
+                      <option value="three">three</option>
+                    </select>
+                  </label>
+                </div>
+                <div className="flex flex-wrap gap-5 p-4">
+                  <label
+                    className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
+                    style={{backgroundColor: "rgb(255, 0, 0)"}}
+                  >
+                    <input type="radio" className="invisible" name="color-swatch" defaultChecked />
+                  </label>
+                  <label
+                    className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
+                    style={{backgroundColor: "rgb(0, 255, 0)"}}
+                  >
+                    <input type="radio" className="invisible" name="color-swatch" />
+                  </label>
+                  <label
+                    className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
+                    style={{backgroundColor: "rgb(0, 0, 255)"}}
+                  >
+                    <input type="radio" className="invisible" name="color-swatch" />
+                  </label>
+                  <label
+                    className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
+                    style={{backgroundColor: "rgb(255, 255, 0)"}}
+                  >
+                    <input type="radio" className="invisible" name="color-swatch" />
+                  </label>
+                  <label
+                    className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
+                    style={{backgroundColor: "rgb(255, 0, 255)"}}
+                  >
+                    <input type="radio" className="invisible" name="color-swatch" />
+                  </label>
+                  <label
+                    className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
+                    style={{backgroundColor: "rgb(0, 255, 255)"}}
+                  >
+                    <input type="radio" className="invisible" name="color-swatch" />
+                  </label>
+                  <label
+                    className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
+                    style={{backgroundColor: "rgb(0, 0, 0)"}}
+                  >
+                    <input type="radio" className="invisible" name="color-swatch" />
+                  </label>
+                  <label
+                    className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
+                    style={{backgroundColor: "rgb(255, 255, 255)"}}
+                  >
+                    <input type="radio" className="invisible" name="color-swatch" />
+                  </label>
+                </div>
+                <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+                  <label className="flex flex-col min-w-40 flex-1">
+                    <p className="text-white text-base font-medium leading-normal pb-2">Text Size</p>
+                    <select
+                      className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
+                    >
+                      <option value="one"></option>
+                      <option value="two">two</option>
+                      <option value="three">three</option>
+                    </select>
+                  </label>
+                </div>
+                <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+                  <label className="flex flex-col min-w-40 flex-1">
+                    <p className="text-white text-base font-medium leading-normal pb-2">Alignment</p>
+                    <select
+                      className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
+                    >
+                      <option value="one"></option>
+                      <option value="two">two</option>
+                      <option value="three">three</option>
+                    </select>
+                  </label>
+                </div>
                 <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
                     <label className="flex flex-col min-w-40 flex-1">
                         <input
@@ -57,20 +183,24 @@ export function DesignStudioPage() {
                         />
                     </label>
                 </div>
-                <div className="@container">
-                  <div className="relative flex w-full flex-col items-start justify-between gap-3 p-4 @[480px]:flex-row @[480px]:items-center">
-                    <div className="flex w-full shrink-[3] items-center justify-between">
-                      <p className="text-white text-base font-medium leading-normal">Opacity</p>
-                      <p className="text-white text-sm font-normal leading-normal @[480px]:hidden">100%</p>
-                    </div>
-                    <div className="flex h-4 w-full items-center gap-4">
-                      <div className="flex h-1 flex-1 rounded-sm bg-[#3b4754]">
-                        <div className="h-full w-[32%] rounded-sm bg-white"></div>
-                        <div className="relative"><div className="absolute -left-2 -top-1.5 size-4 rounded-full bg-white"></div></div>
-                      </div>
-                      <p className="text-white text-sm font-normal leading-normal hidden @[480px]:block">100%</p>
-                    </div>
-                  </div>
+                <h3 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Text Library</h3>
+                <div className="flex gap-3 p-3 overflow-x-auto">
+                    {textLibraryCategories.map((category) => (
+                        <div key={category} className="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#283039] px-4">
+                            <p className="text-white text-sm font-medium leading-normal">{category}</p>
+                        </div>
+                    ))}
+                </div>
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-3 p-4">
+                    {textLibraryImages.map((img, index) => (
+                        <div key={index} className="flex flex-col gap-3">
+                            <div
+                                className="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg"
+                                style={{backgroundImage: `url("${img}")`}}
+                                data-ai-hint="text library item"
+                            ></div>
+                        </div>
+                    ))}
                 </div>
             </div>
 
@@ -88,3 +218,5 @@ export function DesignStudioPage() {
         </div>
     );
 }
+
+    
