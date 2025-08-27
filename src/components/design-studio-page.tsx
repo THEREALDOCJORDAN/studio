@@ -60,25 +60,19 @@ export function DesignStudioPage() {
                         <button
                             className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#283039] text-white text-sm font-bold leading-normal tracking-[0.015em]"
                         >
-                            <span className="truncate">Undo</span>
+                            <span className="truncate">Zoom & Pan</span>
                         </button>
                         <button
-                            className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#283039] text-white text-sm font-bold leading-normal tracking-[0.015em]"
+                            onClick={handleCreate}
+                            className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#0d80f2] text-white text-sm font-bold leading-normal tracking-[0.015em]"
                         >
-                            <span className="truncate">Redo</span>
+                            <span className="truncate">Create Product</span>
                         </button>
                     </div>
                 </div>
             </div>
 
             <div>
-                <div className="flex px-4 py-3">
-                    <button
-                        onClick={handleCreate}
-                        className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-[#0d80f2] text-white text-base font-bold leading-normal tracking-[0.015em]">
-                        <span className="truncate">Create Product</span>
-                    </button>
-                </div>
                 <div className="h-5 bg-[#111418]"></div>
             </div>
         </div>
