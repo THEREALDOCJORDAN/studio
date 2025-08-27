@@ -4,20 +4,26 @@ import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
-import React from 'react';
+import React, { useState } from 'react';
 
 const collections = ['ALKAMI', "CALI DIVA'S CLUB", 'SKID ROW JOE'];
+const animationPresets = ['Subtle Pulse', 'Color Shift', 'Gentle Sway'];
 
 export function FinalizeProductPage() {
   const router = useRouter();
+  const [isAnimationPanelOpen, setIsAnimationPanelOpen] = useState(false);
 
   const handleAddToCollection = () => {
     // Logic to add to collection
     router.push('/product-design'); // Or a confirmation page
   };
+
+  const handleCreateAnimatedVersion = () => {
+    setIsAnimationPanelOpen(true);
+  };
   
-  const handleCreateNewCollection = () => {
-    router.push('/finalize-collection-details');
+  const handleCloseAnimationPanel = () => {
+    setIsAnimationPanelOpen(false);
   }
 
   return (
@@ -80,15 +86,89 @@ export function FinalizeProductPage() {
               <span className="truncate">Add to Collection</span>
             </button>
             <button
-              onClick={handleCreateNewCollection}
+              onClick={handleCreateAnimatedVersion}
               className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-[#283039] text-white text-base font-bold leading-normal tracking-[0.015em] w-full"
             >
               <span className="truncate">Create Animated Version</span>
             </button>
           </div>
         </div>
+
+        {isAnimationPanelOpen && (
+          <div className="flex absolute top-0 left-0 h-full w-full flex-col justify-end items-stretch bg-[#141414]/40">
+            <div className="flex flex-col items-stretch bg-[#111418]">
+              <button onClick={handleCloseAnimationPanel} className="flex h-5 w-full items-center justify-center">
+                <div className="h-1 w-9 rounded-full bg-[#3b4754]"></div>
+              </button>
+              <div className="flex-1">
+                <h1 className="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 text-left pb-3 pt-5">Animation Options</h1>
+                <h3 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Presets</h3>
+                <div className="flex flex-wrap gap-3 p-4">
+                  {animationPresets.map((preset) => (
+                     <label
+                        key={preset}
+                        className="text-sm font-medium leading-normal flex items-center justify-center rounded-lg border border-[#3b4754] px-4 h-11 text-white has-[:checked]:border-[3px] has-[:checked]:px-3.5 has-[:checked]:border-[#0d80f2] relative cursor-pointer"
+                      >
+                        {preset}
+                        <input type="radio" className="invisible absolute" name="animation-preset" />
+                      </label>
+                  ))}
+                </div>
+                <h3 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Customization</h3>
+                <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+                  <label className="flex flex-col min-w-40 flex-1">
+                    <p className="text-white text-base font-medium leading-normal pb-2">Element to Animate</p>
+                    <select
+                      className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border-none bg-[#283039] focus:border-none h-14 bg-[image:var(--select-button-svg)] placeholder:text-[#9cabba] p-4 text-base font-normal leading-normal appearance-none bg-right-4 bg-no-repeat"
+                    >
+                      <option value=""></option>
+                      <option value="all">All Elements</option>
+                      <option value="text">Text Only</option>
+                      <option value="images">Images Only</option>
+                    </select>
+                  </label>
+                </div>
+                <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+                  <label className="flex flex-col min-w-40 flex-1">
+                    <p className="text-white text-base font-medium leading-normal pb-2">Animation Speed</p>
+                    <select
+                      className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border-none bg-[#283039] focus:border-none h-14 bg-[image:var(--select-button-svg)] placeholder:text-[#9cabba] p-4 text-base font-normal leading-normal appearance-none bg-right-4 bg-no-repeat"
+                    >
+                      <option value=""></option>
+                      <option value="slow">Slow</option>
+                      <option value="medium">Medium</option>
+                      <option value="fast">Fast</option>
+                    </select>
+                  </label>
+                </div>
+                <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+                  <label className="flex flex-col min-w-40 flex-1">
+                    <p className="text-white text-base font-medium leading-normal pb-2">Animation Effect</p>
+                    <select
+                      className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border-none bg-[#283039] focus:border-none h-14 bg-[image:var(--select-button-svg)] placeholder:text-[#9cabba] p-4 text-base font-normal leading-normal appearance-none bg-right-4 bg-no-repeat"
+                    >
+                      <option value=""></option>
+                      <option value="fade">Fade</option>
+                      <option value="slide">Slide</option>
+                      <option value="zoom">Zoom</option>
+                    </select>
+                  </label>
+                </div>
+                <div className="flex px-4 py-3">
+                  <button
+                    className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-[#0d80f2] text-white text-base font-bold leading-normal tracking-[0.015em]"
+                  >
+                    <span className="truncate">Apply Animation</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
         <div className="h-5 bg-[#111418]"></div>
       </div>
     </div>
   );
 }
+
