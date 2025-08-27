@@ -13,7 +13,7 @@ export function DesignStudioPage() {
         router.push('/finalize-product');
     }
 
-    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Explore'];
+    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Explore', 'Delete'];
 
     return (
         <div
@@ -27,27 +27,11 @@ export function DesignStudioPage() {
                     <h2 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Design Studio</h2>
                 </div>
                 <h2 className="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Product View</h2>
-                 <div className="flex px-4 py-3">
-                  <div className="flex h-10 flex-1 items-center justify-center rounded-lg bg-[#283039] p-1">
-                    <label
-                      className="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-[#111418] has-[:checked]:shadow-[0_0_4px_rgba(0,0,0,0.1)] has-[:checked]:text-white text-[#9cabba] text-sm font-medium leading-normal"
-                    >
-                      <span className="truncate">2D</span>
-                      <input type="radio" name="view-mode" className="invisible w-0" value="2D" checked={viewMode === '2D'} onChange={() => setViewMode('2D')} />
-                    </label>
-                    <label
-                      className="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-[#111418] has-[:checked]:shadow-[0_0_4px_rgba(0,0,0,0.1)] has-[:checked]:text-white text-[#9cabba] text-sm font-medium leading-normal"
-                    >
-                      <span className="truncate">3D</span>
-                      <input type="radio" name="view-mode" className="invisible w-0" value="3D" checked={viewMode === '3D'} onChange={() => setViewMode('3D')} />
-                    </label>
-                  </div>
-                </div>
                 <div className="flex w-full grow bg-[#111418] p-4">
                     <div className="w-full gap-1 overflow-hidden bg-[#111418] aspect-[2/3] rounded-lg flex">
                         <div
                             className="w-full bg-center bg-no-repeat bg-cover aspect-auto rounded-none flex-1"
-                            style={{ backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDqGPw4lD2t-_5zAUF4mgwAJy0NBvRNLbldJ5Oev_Y-EIOE-sZwqbR-3QcQbPcscw94SJy1kqW5vry7984cPg8lakKWGmqjwysle97mCe-jCkLGNf6KtO45j1Z7QX-bpdfRdxRsUmiWM0PrzuABai9joYuKF2HUXTBoaCn5TqbVDwHWE-XmYDXTwKsVOZzvzcsVExQgWU06CetDp6yu54kVrsllp_jJ9hiORxJytf6kMX7GYgjmht0hRxZS5WVeDfdBGnQtd41FWJg")' }}
+                            style={{ backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDrN1Kt64r3VHaIHcEEqqXJ--WTjpY6AfZCaDUIir2QkvzFq7OdzORzxPuuy7RvNLTAmeLdwqevFSD8DcRnqhARN0mbzQAwZCjt3PI8DhIyvY3DpadUMGJbeeUltLaHm55cBNbAvSy9Y6qcepHTVkoPD_Gdda1_3K7ro1lB_c76VOlxk_VlrYbHUdXu7vwULXohWNfCDht17Zs-x3LYfbIHJevEEauohoY_f34KzhQpr6m6-MIpdU8rBGq3bJEnECEKKy9lnMDbu9U")' }}
                             data-ai-hint="t-shirt product"
                         ></div>
                     </div>
