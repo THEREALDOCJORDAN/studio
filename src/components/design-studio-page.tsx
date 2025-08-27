@@ -47,7 +47,7 @@ export function DesignStudioPage() {
                     <div className="w-full gap-1 overflow-hidden bg-[#111418] aspect-[2/3] rounded-lg flex">
                         <div
                             className="w-full bg-center bg-no-repeat bg-cover aspect-auto rounded-none flex-1"
-                            style={{ backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDrN1Kt64r3VHaIHcEEqqXJ--WTjpY6AfZCaDUIir2QkvzFq7OdzORzxPuuy7RvNLTAmeLdwqevFSD8DcRnqhARN0mbzQAwZCjt3PI8DhIyvY3DpadUMGJbeeUltLaHm55cBNbAvSy9Y6qcepHTVkoPD_Gdda1_3K7ro1lB_c76VOlxk_VlrYbHUdXu7vwULXohWNfCDht17Zs-x3LYfbIHJevEEauohoY_f34KzhQpr6m6-MIpdU8rBGq3bJEnECEKKy9lnMDbu9U")' }}
+                            style={{ backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDqGPw4lD2t-_5zAUF4mgwAJy0NBvRNLbldJ5Oev_Y-EIOE-sZwqbR-3QcQbPcscw94SJy1kqW5vry7984cPg8lakKWGmqjwysle97mCe-jCkLGNf6KtO45j1Z7QX-bpdfRdxRsUmiWM0PrzuABai9joYuKF2HUXTBoaCn5TqbVDwHWE-XmYDXTwKsVOZzvzcsVExQgWU06CetDp6yu54kVrsllp_jJ9hiORxJytf6kMX7GYgjmht0hRxZS5WVeDfdBGnQtd41FWJg")' }}
                             data-ai-hint="t-shirt product"
                         ></div>
                     </div>
