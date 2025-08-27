@@ -21,7 +21,7 @@ export function AppHeader({ title, showBack = false }: AppHeaderProps) {
           ) : (
             <Link href="/" className="flex items-center gap-2">
                 <Building className="h-6 w-6 text-primary" />
-                <span className="font-bold">DOC JOIR DANS</span>
+                <span className="font-bold">DOC JORDANS</span>
             </Link>
           )}
           <h1 className="text-xl font-semibold">{title}</h1>

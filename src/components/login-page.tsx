@@ -23,7 +23,7 @@ export function LoginPage() {
           <CardHeader className="items-center justify-center text-center">
             <div className="mb-4 flex flex-col items-center gap-4 rounded-lg bg-card p-6">
               <Building className="h-12 w-12 text-foreground" />
-              <h1 className="text-2xl font-bold tracking-tighter">DOC JOIR DANS</h1>
+              <h1 className="text-2xl font-bold tracking-tighter">DOC JORDANS</h1>
             </div>
           </CardHeader>
           <CardContent className="space-y-6">
