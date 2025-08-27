@@ -15,6 +15,10 @@ export function FinalizeProductPage() {
     // Logic to add to collection
     router.push('/product-design'); // Or a confirmation page
   };
+  
+  const handleCreateNewCollection = () => {
+    router.push('/finalize-collection-details');
+  }
 
   return (
     <div
@@ -74,6 +78,7 @@ export function FinalizeProductPage() {
               <span className="truncate">Add to Collection</span>
             </button>
             <button
+              onClick={handleCreateNewCollection}
               className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#283039] text-white text-sm font-bold leading-normal tracking-[0.015em] w-full"
             >
               <span className="truncate">Create New Collection</span>
