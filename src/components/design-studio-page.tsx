@@ -12,7 +12,7 @@ export function DesignStudioPage() {
         router.push('/finalize-product');
     }
 
-    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Explore', 'Replace'];
+    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Flip H', 'Flip V', 'Explore'];
 
     return (
         <div
