@@ -37,173 +37,6 @@ export function DesignStudioPage() {
         router.push('/finalize-product');
     }
 
-    const renderContent = () => {
-        switch (activeTab) {
-            case 'Text':
-                return (
-                    <div style={{ '--select-button-svg': 'url(data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724px%27 height=%2724px%27 fill=%27rgb(156,171,186)%27 viewBox=%270 0 256 256%27%3e%3cpath d=%27M181.66,170.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,212.69l42.34-42.35A8,8,0,0,1,181.66,170.34Zm-96-84.68L128,43.31l42.34,42.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,85.66Z%27%3e%3c/path%3e%3c/svg%3e)' }}>
-                        <h2 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 text-left pb-2 pt-4">Text Editing Tool</h2>
-                        <p className="text-white text-base font-normal leading-normal pb-3 pt-1 px-4">
-                            Add and customize text elements to your design. Choose from a variety of fonts, styles, colors, and sizes to match the brand aesthetic.
-                        </p>
-                        <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                            <label className="flex flex-col min-w-40 flex-1">
-                                <p className="text-white text-base font-medium leading-normal pb-2">Font Style</p>
-                                <select className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal appearance-none">
-                                    <option value="one"></option>
-                                    <option value="two">two</option>
-                                    <option value="three">three</option>
-                                </select>
-                            </label>
-                        </div>
-                        <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                            <label className="flex flex-col min-w-40 flex-1">
-                                <p className="text-white text-base font-medium leading-normal pb-2">Text Style</p>
-                                <select className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal appearance-none">
-                                    <option value="one"></option>
-                                    <option value="two">two</option>
-                                    <option value="three">three</option>
-                                </select>
-                            </label>
-                        </div>
-                        <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                            <label className="flex flex-col min-w-40 flex-1">
-                                <p className="text-white text-base font-medium leading-normal pb-2">Text Color</p>
-                                <select className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal appearance-none">
-                                    <option value="one"></option>
-                                    <option value="two">two</option>
-                                    <option value="three">three</option>
-                                </select>
-                            </label>
-                        </div>
-                        <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                            <label className="flex flex-col min-w-40 flex-1">
-                                <p className="text-white text-base font-medium leading-normal pb-2">Text Size</p>
-                                <select className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal appearance-none">
-                                    <option value="one"></option>
-                                    <option value="two">two</option>
-                                    <option value="three">three</option>
-                                </select>
-                            </label>
-                        </div>
-                        <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                            <label className="flex flex-col min-w-40 flex-1">
-                                <p className="text-white text-base font-medium leading-normal pb-2">Alignment</p>
-                                <select className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal appearance-none">
-                                    <option value="one"></option>
-                                    <option value="two">two</option>
-                                    <option value="three">three</option>
-                                </select>
-                            </label>
-                        </div>
-                        <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                            <label className="flex flex-col min-w-40 flex-1">
-                                <input
-                                    placeholder="Enter text"
-                                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
-                                />
-                            </label>
-                        </div>
-                        <h3 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Text Library</h3>
-                        <div className="flex gap-3 p-3 overflow-x-auto">
-                            {collections.map(collection => (
-                                <div key={collection} className="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#283039] pl-4 pr-4">
-                                    <p className="text-white text-sm font-medium leading-normal">{collection}</p>
-                                </div>
-                            ))}
-                        </div>
-                        <div className="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-3 p-4">
-                            {textLibraryImages.map((image, index) => (
-                                <div key={index} className="flex flex-col gap-3">
-                                    <div
-                                        className="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg"
-                                        style={{ backgroundImage: `url("${image.src}")` }}
-                                    ></div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                );
-            case 'Image':
-                return <div className="px-4 py-3 text-sm text-[#9cabba]">Image tools coming soon.</div>;
-            case 'Upload':
-                return <div className="px-4 py-3"><button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 w-full bg-[#283039] text-white text-base font-bold leading-normal tracking-[0.015em]">Upload Image</button></div>;
-            case 'Patterns':
-                return (
-                    <div style={{ '--select-button-svg': 'url(data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724px%27 height=%2724px%27 fill=%27rgb(156,171,186)%27 viewBox=%270 0 256 256%27%3e%3cpath d=%27M181.66,170.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,212.69l42.34-42.35A8,8,0,0,1,181.66,170.34Zm-96-84.68L128,43.31l42.34,42.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,85.66Z%27%3e%3c/path%3e%3c/svg%3e)' }}>
-                        <h2 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 text-left pb-2 pt-4">Pattern Creation Tool</h2>
-                        <p className="text-white text-base font-normal leading-normal pb-3 pt-1 px-4">
-                            Design your custom pattern by manipulating cells in the grid below. Choose colors, adjust pattern size, and apply mirroring or rotation effects.
-                        </p>
-                        <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                            <label className="flex flex-col min-w-40 flex-1">
-                                <p className="text-white text-base font-medium leading-normal pb-2">Pattern Size</p>
-                                <select className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal appearance-none">
-                                    <option value="one"></option>
-                                    <option value="two">two</option>
-                                    <option value="three">three</option>
-                                </select>
-                            </label>
-                        </div>
-                        <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                            <label className="flex flex-col min-w-40 flex-1">
-                                <p className="text-white text-base font-medium leading-normal pb-2">Repeat Frequency</p>
-                                <select className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal appearance-none">
-                                    <option value="one"></option>
-                                    <option value="two">two</option>
-                                    <option value="three">three</option>
-                                </select>
-                            </label>
-                        </div>
-                        <div className="flex flex-wrap gap-3 p-4">
-                            <label className="text-sm font-medium leading-normal flex items-center justify-center rounded-lg border border-[#3b4754] px-4 h-11 text-white has-[:checked]:border-[3px] has-[:checked]:px-3.5 has-[:checked]:border-[#0d80f2] relative cursor-pointer">
-                                Mirror
-                                <input type="radio" className="invisible absolute" name="pattern-effect" />
-                            </label>
-                            <label className="text-sm font-medium leading-normal flex items-center justify-center rounded-lg border border-[#3b4754] px-4 h-11 text-white has-[:checked]:border-[3px] has-[:checked]:px-3.5 has-[:checked]:border-[#0d80f2] relative cursor-pointer">
-                                Rotate
-                                <input type="radio" className="invisible absolute" name="pattern-effect" />
-                            </label>
-                        </div>
-                        <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                            <label className="flex flex-col min-w-40 flex-1">
-                                <input
-                                    placeholder="Enter text"
-                                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
-                                />
-                            </label>
-                        </div>
-                        <h3 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Graphic Library</h3>
-                        <div className="flex gap-3 p-3 overflow-x-auto">
-                            {collections.map(collection => (
-                                <div key={collection} className="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#283039] pl-4 pr-4">
-                                    <p className="text-white text-sm font-medium leading-normal">{collection}</p>
-                                </div>
-                            ))}
-                        </div>
-                        <div className="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-3 p-4">
-                            {graphicLibraryImages.map((image, index) => (
-                                <div key={index} className="flex flex-col gap-3">
-                                    <div
-                                        className="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg"
-                                        style={{ backgroundImage: `url("${image.src}")` }}
-                                    ></div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                );
-            case 'Color':
-                return <div className="px-4 py-3 text-sm text-[#9cabba]">Color tools coming soon.</div>;
-            case 'Explore':
-                return <div className="px-4 py-3 text-sm text-[#9cabba]">Explore designs coming soon.</div>;
-            case 'Library':
-                return <div className="px-4 py-3 text-sm text-[#9cabba]">Library coming soon.</div>;
-            default:
-                return null;
-        }
-    };
-
     return (
         <div
             className="relative flex size-full min-h-screen flex-col bg-[#111418] dark justify-between group/design-root overflow-x-hidden"
@@ -216,24 +49,6 @@ export function DesignStudioPage() {
                     <h2 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Design Studio</h2>
                 </div>
                 <h2 className="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Product View</h2>
-                <div className="flex px-4 py-3">
-                    <div className="flex h-10 flex-1 items-center justify-center rounded-lg bg-[#283039] p-1">
-                        <label
-                            className={`flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal ${viewMode === '2D' ? 'bg-[#111418] shadow-[0_0_4px_rgba(0,0,0,0.1)] text-white' : 'text-[#9cabba]'
-                                }`}
-                        >
-                            <span className="truncate">2D</span>
-                            <input type="radio" name="viewMode" className="invisible w-0" value="2D" checked={viewMode === '2D'} onChange={() => setViewMode('2D')} />
-                        </label>
-                        <label
-                            className={`flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal ${viewMode === '3D' ? 'bg-[#111418] shadow-[0_0_4px_rgba(0,0,0,0.1)] text-white' : 'text-[#9cabba]'
-                                }`}
-                        >
-                            <span className="truncate">3D</span>
-                            <input type="radio" name="viewMode" className="invisible w-0" value="3D" checked={viewMode === '3D'} onChange={() => setViewMode('3D')} />
-                        </label>
-                    </div>
-                </div>
                 <div className="flex w-full grow bg-[#111418] p-4">
                     <div className="w-full gap-1 overflow-hidden bg-[#111418] aspect-[2/3] rounded-lg flex">
                         <div
@@ -245,8 +60,8 @@ export function DesignStudioPage() {
                 </div>
                 <h2 className="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Design Tools</h2>
                 <div className="pb-3">
-                    <div className="flex border-b border-[#3b4754] px-4 gap-8 overflow-x-auto">
-                        {['Text', 'Image', 'Upload', 'Patterns', 'Color', 'Explore', 'Library'].map(tab => (
+                    <div className="flex border-b border-[#3b4754] px-4 gap-8">
+                        {['Text', 'Image', 'Patterns', 'Color', 'Explore'].map(tab => (
                             <button
                                 key={tab}
                                 onClick={() => setActiveTab(tab)}
@@ -257,48 +72,31 @@ export function DesignStudioPage() {
                         ))}
                     </div>
                 </div>
-                {renderContent()}
-                <h2 className="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Layers</h2>
-                <div className="flex items-center gap-4 bg-[#111418] px-4 min-h-[72px] py-2">
-                    <div className="text-white flex items-center justify-center rounded-lg bg-[#283039] shrink-0 size-12">
-                        <Type />
-                    </div>
-                    <div className="flex flex-col justify-center">
-                        <p className="text-white text-base font-medium leading-normal line-clamp-1">Layer 1</p>
-                        <p className="text-[#9cabba] text-sm font-normal leading-normal line-clamp-2">Text</p>
-                    </div>
-                </div>
-                <div className="flex items-center gap-4 bg-[#111418] px-4 min-h-[72px] py-2">
-                    <div className="text-white flex items-center justify-center rounded-lg bg-[#283039] shrink-0 size-12">
-                        <ImageIcon />
-                    </div>
-                    <div className="flex flex-col justify-center">
-                        <p className="text-white text-base font-medium leading-normal line-clamp-1">Layer 2</p>
-                        <p className="text-[#9cabba] text-sm font-normal leading-normal line-clamp-2">Image</p>
-                    </div>
-                </div>
-                <div className="flex items-center gap-4 bg-[#111418] px-4 min-h-[72px] py-2">
-                    <div className="text-white flex items-center justify-center rounded-lg bg-[#283039] shrink-0 size-12">
-                        <Grid />
-                    </div>
-                    <div className="flex flex-col justify-center">
-                        <p className="text-white text-base font-medium leading-normal line-clamp-1">Layer 3</p>
-                        <p className="text-[#9cabba] text-sm font-normal leading-normal line-clamp-2">Pattern</p>
-                    </div>
+                <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+                    <label className="flex flex-col min-w-40 flex-1">
+                        <input
+                            placeholder="Enter text"
+                            className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
+                        />
+                    </label>
                 </div>
             </div>
 
             <div>
-                <div className="flex px-4 py-3">
-                    <button
-                        onClick={handleCreate}
-                        className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-[#0d80f2] text-white text-base font-bold leading-normal tracking-[0.015em]"
-                    >
-                        <span className="truncate">Create Product</span>
-                    </button>
+                <div className="flex justify-stretch">
+                    <div className="flex flex-1 gap-3 flex-wrap px-4 py-3 justify-between">
+                        <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-[#0d80f2] text-white text-base font-bold leading-normal tracking-[0.015em]">
+                            <span className="truncate">Create Product</span>
+                        </button>
+                        <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-[#283039] text-white text-base font-bold leading-normal tracking-[0.015em]">
+                            <span className="truncate">Save Design</span>
+                        </button>
+                    </div>
                 </div>
                 <div className="h-5 bg-[#111418]"></div>
             </div>
         </div>
     );
 }
+
+    
