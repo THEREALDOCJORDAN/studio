@@ -12,7 +12,7 @@ export function DesignStudioPage() {
         router.push('/finalize-product');
     }
 
-    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Gradient', 'Explore'];
+    const tabs = ['Text', 'Image', 'Upload Image', 'Patterns', 'Color', 'Explore'];
     
     const textLibraryImages = [
         "https://lh3.googleusercontent.com/aida-public/AB6AXuB3VK7CdMLDvulEnfq2DlsXEx1Eiwf_QClXIboKCIyzuP7nYTVJY8-yU1HNO4j9Rx_pORsXH-Qsr4YTmgVejIy-gVxNsCsod1Q2ojtD4IC9VTSasfuv7_oTcfDD1icPBh_OQ7731bIFKMbEJwH--gaXQ0fJHXiRgJJJ1J7J9ZRQz-3oNGpieyyPbfnl4eQReVyR0eCMOC1btw_ac6sWn3wPVQvSQbLpLCRrY7771zeY66mDLcmYy7yzOTLmTANjn_BfI_3Ldpe9fVQ",
@@ -61,211 +61,14 @@ export function DesignStudioPage() {
                         ))}
                     </div>
                 </div>
-                {activeTab === 'Text' && (
-                    <>
-                        <h2 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 text-left pb-2 pt-4">Text Editing Tool</h2>
-                        <p className="text-white text-base font-normal leading-normal pb-3 pt-1 px-4">
-                        Add and customize text elements to your design. Choose from a variety of fonts, styles, colors, and sizes to match the brand aesthetic.
-                        </p>
-                        <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                        <label className="flex flex-col min-w-40 flex-1">
-                            <p className="text-white text-base font-medium leading-normal pb-2">Font Style</p>
-                            <select
-                            className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
-                            >
-                            <option value="one"></option>
-                            <option value="two">two</option>
-                            <option value="three">three</option>
-                            </select>
-                        </label>
-                        </div>
-                        <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                        <label className="flex flex-col min-w-40 flex-1">
-                            <p className="text-white text-base font-medium leading-normal pb-2">Text Style</p>
-                            <select
-                            className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
-                            >
-                            <option value="one"></option>
-                            <option value="two">two</option>
-                            <option value="three">three</option>
-                            </select>
-                        </label>
-                        </div>
-                        <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                        <label className="flex flex-col min-w-40 flex-1">
-                            <p className="text-white text-base font-medium leading-normal pb-2">Text Color</p>
-                            <select
-                            className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
-                            >
-                            <option value="one"></option>
-                            <option value="two">two</option>
-                            <option value="three">three</option>
-                            </select>
-                        </label>
-                        </div>
-                        <div className="flex flex-wrap gap-5 p-4">
-                        <label
-                            className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
-                            style={{backgroundColor: "rgb(255, 0, 0)"}}
-                        >
-                            <input type="radio" className="invisible" name="color-swatch" defaultChecked />
-                        </label>
-                        <label
-                            className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
-                            style={{backgroundColor: "rgb(0, 255, 0)"}}
-                        >
-                            <input type="radio" className="invisible" name="color-swatch" />
-                        </label>
-                        <label
-                            className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
-                            style={{backgroundColor: "rgb(0, 0, 255)"}}
-                        >
-                            <input type="radio" className="invisible" name="color-swatch" />
-                        </label>
-                        <label
-                            className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
-                            style={{backgroundColor: "rgb(255, 255, 0)"}}
-                        >
-                            <input type="radio" className="invisible" name="color-swatch" />
-                        </label>
-                        <label
-                            className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
-                            style={{backgroundColor: "rgb(255, 0, 255)"}}
-                        >
-                            <input type="radio" className="invisible" name="color-swatch" />
-                        </label>
-                        <label
-                            className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
-                            style={{backgroundColor: "rgb(0, 255, 255)"}}
-                        >
-                            <input type="radio" className="invisible" name="color-swatch" />
-                        </label>
-                        <label
-                            className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
-                            style={{backgroundColor: "rgb(0, 0, 0)"}}
-                        >
-                            <input type="radio" className="invisible" name="color-swatch" />
-                        </label>
-                        <label
-                            className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
-                            style={{backgroundColor: "rgb(255, 255, 255)"}}
-                        >
-                            <input type="radio" className="invisible" name="color-swatch" />
-                        </label>
-                        </div>
-                        <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                        <label className="flex flex-col min-w-40 flex-1">
-                            <p className="text-white text-base font-medium leading-normal pb-2">Text Size</p>
-                            <select
-                            className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
-                            >
-                            <option value="one"></option>
-                            <option value="two">two</option>
-                            <option value="three">three</option>
-                            </select>
-                        </label>
-                        </div>
-                        <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                        <label className="flex flex-col min-w-40 flex-1">
-                            <p className="text-white text-base font-medium leading-normal pb-2">Alignment</p>
-                            <select
-                            className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:--select-button-svg] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
-                            >
-                            <option value="one"></option>
-                            <option value="two">two</option>
-                            <option value="three">three</option>
-                            </select>
-                        </label>
-                        </div>
-                        <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                            <label className="flex flex-col min-w-40 flex-1">
-                                <input
-                                    placeholder="Enter text"
-                                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
-                                />
-                            </label>
-                        </div>
-                        <h3 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Text Library</h3>
-                        <div className="flex gap-3 p-3 overflow-x-auto">
-                            {textLibraryCategories.map((category) => (
-                                <div key={category} className="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#283039] px-4">
-                                    <p className="text-white text-sm font-medium leading-normal">{category}</p>
-                                </div>
-                            ))}
-                        </div>
-                        <div className="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-3 p-4">
-                            {textLibraryImages.map((img, index) => (
-                                <div key={index} className="flex flex-col gap-3">
-                                    <div
-                                        className="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg"
-                                        style={{backgroundImage: `url("${img}")`}}
-                                        data-ai-hint="text library item"
-                                    ></div>
-                                </div>
-                            ))}
-                        </div>
-                    </>
-                )}
-                 {activeTab === 'Gradient' && (
-                    <>
-                        <h3 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Gradient Options</h3>
-                        <div className="flex flex-wrap gap-3 p-4">
-                        <label
-                            className="text-sm font-medium leading-normal flex items-center justify-center rounded-lg border border-[#3b4754] px-4 h-11 text-white has-[:checked]:border-[3px] has-[:checked]:px-3.5 has-[:checked]:border-[#0d80f2] relative cursor-pointer"
-                        >
-                            Linear
-                            <input type="radio" className="invisible absolute" name="gradient-options" />
-                        </label>
-                        <label
-                            className="text-sm font-medium leading-normal flex items-center justify-center rounded-lg border border-[#3b4754] px-4 h-11 text-white has-[:checked]:border-[3px] has-[:checked]:px-3.5 has-[:checked]:border-[#0d80f2] relative cursor-pointer"
-                        >
-                            Radial
-                            <input type="radio" className="invisible absolute" name="gradient-options" />
-                        </label>
-                        <label
-                            className="text-sm font-medium leading-normal flex items-center justify-center rounded-lg border border-[#3b4754] px-4 h-11 text-white has-[:checked]:border-[3px] has-[:checked]:px-3.5 has-[:checked]:border-[#0d80f2] relative cursor-pointer"
-                        >
-                            Custom
-                            <input type="radio" className="invisible absolute" name="gradient-options" />
-                        </label>
-                        </div>
-                        <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                        <label className="flex flex-col min-w-40 flex-1">
-                            <input
-                            placeholder="Gradient Angle (degrees)"
+                <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
+                    <label className="flex flex-col min-w-40 flex-1">
+                        <input
+                            placeholder="Enter text"
                             className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
-                            />
-                        </label>
-                        </div>
-                        <h3 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Color Stops</h3>
-                        <div className="flex flex-wrap gap-5 p-4">
-                        <label
-                            className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
-                            style={{backgroundColor: "rgb(255, 0, 0)"}}
-                        >
-                            <input type="radio" className="invisible" name="color-stops" defaultChecked />
-                        </label>
-                        <label
-                            className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
-                            style={{backgroundColor: "rgb(0, 255, 0)"}}
-                        >
-                            <input type="radio" className="invisible" name="color-stops" />
-                        </label>
-                        <label
-                            className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
-                            style={{backgroundColor: "rgb(0, 0, 255)"}}
-                        >
-                            <input type="radio" className="invisible" name="color-stops" />
-                        </label>
-                        <label
-                            className="size-10 rounded-full border border-[#3b4754] ring-[color-mix(in_srgb,#ffffff_50%,_transparent)] has-[:checked]:border-[3px] has-[:checked]:border-[#111418] has-[:checked]:ring"
-                            style={{backgroundColor: "rgb(255, 255, 0)"}}
-                        >
-                            <input type="radio" className="invisible" name="color-stops" />
-                        </label>
-                        </div>
-                  </>
-                )}
+                        />
+                    </label>
+                </div>
             </div>
 
             <div>
