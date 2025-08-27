@@ -1,6 +1,6 @@
 
 'use client';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Lock } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
@@ -56,6 +56,17 @@ export function DesignStudioPage() {
                             className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
                         />
                     </label>
+                </div>
+                 <div class="flex items-center gap-4 bg-[#111418] px-4 min-h-14 justify-between">
+                    <p class="text-white text-base font-normal leading-normal flex-1 truncate">Lock Element</p>
+                    <div class="shrink-0">
+                        <label
+                        class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-[#283039] p-0.5 has-[:checked]:justify-end has-[:checked]:bg-[#0d80f2]"
+                        >
+                        <div class="h-full w-[27px] rounded-full bg-white" style={{boxShadow: 'rgba(0, 0, 0, 0.15) 0px 3px 8px, rgba(0, 0, 0, 0.06) 0px 3px 1px'}}></div>
+                        <input type="checkbox" class="invisible absolute" />
+                        </label>
+                    </div>
                 </div>
             </div>
 

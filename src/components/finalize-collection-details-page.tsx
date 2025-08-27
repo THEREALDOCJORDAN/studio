@@ -1,3 +1,4 @@
+
 'use client';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
@@ -82,6 +83,13 @@ export function FinalizeCollectionDetailsPage() {
             >
                 <span className="truncate">Adjust Prices</span>
             </button>
+        </div>
+        <div className="flex px-4 py-3 justify-end">
+          <button
+            className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#283039] text-white text-sm font-bold leading-normal tracking-[0.015em]"
+          >
+            <span className="truncate">Create Bundle</span>
+          </button>
         </div>
       </div>
 
