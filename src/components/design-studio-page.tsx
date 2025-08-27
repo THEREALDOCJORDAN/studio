@@ -7,12 +7,13 @@ import { useState } from 'react';
 export function DesignStudioPage() {
     const router = useRouter();
     const [activeTab, setActiveTab] = useState('Text');
+    const [viewMode, setViewMode] = useState('2D');
 
     const handleCreate = () => {
         router.push('/finalize-product');
     }
 
-    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Explore', 'Duplicate'];
+    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Explore'];
 
     return (
         <div
@@ -26,6 +27,22 @@ export function DesignStudioPage() {
                     <h2 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Design Studio</h2>
                 </div>
                 <h2 className="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Product View</h2>
+                 <div className="flex px-4 py-3">
+                  <div className="flex h-10 flex-1 items-center justify-center rounded-lg bg-[#283039] p-1">
+                    <label
+                      className="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-[#111418] has-[:checked]:shadow-[0_0_4px_rgba(0,0,0,0.1)] has-[:checked]:text-white text-[#9cabba] text-sm font-medium leading-normal"
+                    >
+                      <span className="truncate">2D</span>
+                      <input type="radio" name="view-mode" className="invisible w-0" value="2D" checked={viewMode === '2D'} onChange={() => setViewMode('2D')} />
+                    </label>
+                    <label
+                      className="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-[#111418] has-[:checked]:shadow-[0_0_4px_rgba(0,0,0,0.1)] has-[:checked]:text-white text-[#9cabba] text-sm font-medium leading-normal"
+                    >
+                      <span className="truncate">3D</span>
+                      <input type="radio" name="view-mode" className="invisible w-0" value="3D" checked={viewMode === '3D'} onChange={() => setViewMode('3D')} />
+                    </label>
+                  </div>
+                </div>
                 <div className="flex w-full grow bg-[#111418] p-4">
                     <div className="w-full gap-1 overflow-hidden bg-[#111418] aspect-[2/3] rounded-lg flex">
                         <div
@@ -56,17 +73,6 @@ export function DesignStudioPage() {
                             className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
                         />
                     </label>
-                </div>
-                 <div class="flex items-center gap-4 bg-[#111418] px-4 min-h-14 justify-between">
-                    <p class="text-white text-base font-normal leading-normal flex-1 truncate">Lock Element</p>
-                    <div class="shrink-0">
-                        <label
-                        class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-[#283039] p-0.5 has-[:checked]:justify-end has-[:checked]:bg-[#0d80f2]"
-                        >
-                        <div class="h-full w-[27px] rounded-full bg-white" style={{boxShadow: 'rgba(0, 0, 0, 0.15) 0px 3px 8px, rgba(0, 0, 0, 0.06) 0px 3px 1px'}}></div>
-                        <input type="checkbox" class="invisible absolute" />
-                        </label>
-                    </div>
                 </div>
             </div>
 
