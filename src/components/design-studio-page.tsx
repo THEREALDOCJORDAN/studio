@@ -12,14 +12,8 @@ export function DesignStudioPage() {
         router.push('/finalize-product');
     }
 
-    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Explore'];
+    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Explore', 'Seasonal & Holiday Styles'];
     
-    const blendModes = [
-        'Normal', 'Multiply', 'Screen', 'Overlay', 'Darken', 'Lighten',
-        'Color Dodge', 'Color Burn', 'Hard Light', 'Soft Light', 'Difference',
-        'Exclusion', 'Hue', 'Saturation', 'Color', 'Luminosity'
-    ];
-
     return (
         <div
             className="relative flex size-full min-h-screen flex-col bg-[#111418] dark justify-between group/design-root overflow-x-hidden"
@@ -63,19 +57,6 @@ export function DesignStudioPage() {
                         className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
                         />
                     </label>
-                </div>
-
-                <h3 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Blend Mode</h3>
-                <div className="flex flex-wrap gap-3 p-4">
-                    {blendModes.map((mode) => (
-                        <label
-                            key={mode}
-                            className="text-sm font-medium leading-normal flex items-center justify-center rounded-lg border border-[#3b4754] px-4 h-11 text-white has-[:checked]:border-[3px] has-[:checked]:px-3.5 has-[:checked]:border-[#0d80f2] relative cursor-pointer"
-                        >
-                            {mode}
-                            <input type="radio" className="invisible absolute" name="blend-mode" />
-                        </label>
-                    ))}
                 </div>
             </div>
 
