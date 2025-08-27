@@ -6,14 +6,20 @@ import { useState } from 'react';
 
 export function DesignStudioPage() {
     const router = useRouter();
-    const [activeTab, setActiveTab] = useState('Pattern Fill');
+    const [activeTab, setActiveTab] = useState('Text');
 
     const handleCreate = () => {
         router.push('/finalize-product');
     }
 
-    const tabs = ['Text', 'Image', 'Patterns', 'Pattern Fill', 'Color', 'Explore'];
+    const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Explore'];
     
+    const blendModes = [
+        'Normal', 'Multiply', 'Screen', 'Overlay', 'Darken', 'Lighten',
+        'Color Dodge', 'Color Burn', 'Hard Light', 'Soft Light', 'Difference',
+        'Exclusion', 'Hue', 'Saturation', 'Color', 'Luminosity'
+    ];
+
     return (
         <div
             className="relative flex size-full min-h-screen flex-col bg-[#111418] dark justify-between group/design-root overflow-x-hidden"
@@ -58,98 +64,18 @@ export function DesignStudioPage() {
                         />
                     </label>
                 </div>
-                <h3 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Pattern Options</h3>
-                <div className="flex max-w-[480px] flex-wrap items-end gap-4 px-4 py-3">
-                    <label className="flex flex-col min-w-40 flex-1">
-                        <select
-                        className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 bg-[image:var(--select-button-svg)] placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal appearance-none"
-                        style={{'--select-button-svg': `url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724px%27 height=%2724px%27 fill=%27rgb(156,171,186)%27 viewBox=%270 0 256 256%27%3e%3cpath d=%27M181.66,170.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,212.69l42.34-42.35A8,8,0,0,1,181.66,170.34Zm-96-84.68L128,43.31l42.34,42.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,85.66Z%27%3e%3c/path%3e%3c/svg%3e')`}}
+
+                <h3 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Blend Mode</h3>
+                <div className="flex flex-wrap gap-3 p-4">
+                    {blendModes.map((mode) => (
+                        <label
+                            key={mode}
+                            className="text-sm font-medium leading-normal flex items-center justify-center rounded-lg border border-[#3b4754] px-4 h-11 text-white has-[:checked]:border-[3px] has-[:checked]:px-3.5 has-[:checked]:border-[#0d80f2] relative cursor-pointer"
                         >
-                        <option value="one"></option>
-                        <option value="two">two</option>
-                        <option value="three">three</option>
-                        </select>
-                    </label>
-                </div>
-
-                <div className="@container">
-                    <div className="relative flex w-full flex-col items-start justify-between gap-3 p-4 @[480px]:flex-row @[480px]:items-center">
-                        <div className="flex w-full shrink-[3] items-center justify-between">
-                        <p className="text-white text-base font-medium leading-normal">Scale</p>
-                        <p className="text-white text-sm font-normal leading-normal @[480px]:hidden">50%</p>
-                        </div>
-                        <div className="flex h-4 w-full items-center gap-4">
-                        <div className="flex h-1 flex-1 rounded-sm bg-[#3b4754]">
-                            <div className="h-full w-[32%] rounded-sm bg-white"></div>
-                            <div className="relative"><div className="absolute -left-2 -top-1.5 size-4 rounded-full bg-white"></div></div>
-                        </div>
-                        <p className="text-white text-sm font-normal leading-normal hidden @[480px]:block">50%</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="@container">
-                    <div className="relative flex w-full flex-col items-start justify-between gap-3 p-4 @[480px]:flex-row @[480px]:items-center">
-                        <div className="flex w-full shrink-[3] items-center justify-between">
-                        <p className="text-white text-base font-medium leading-normal">Rotation</p>
-                        <p className="text-white text-sm font-normal leading-normal @[480px]:hidden">0°</p>
-                        </div>
-                        <div className="flex h-4 w-full items-center gap-4">
-                        <div className="flex h-1 flex-1 rounded-sm bg-[#3b4754]">
-                            <div className="h-full w-[32%] rounded-sm bg-white"></div>
-                            <div className="relative"><div className="absolute -left-2 -top-1.5 size-4 rounded-full bg-white"></div></div>
-                        </div>
-                        <p className="text-white text-sm font-normal leading-normal hidden @[480px]:block">0°</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="@container">
-                    <div className="relative flex w-full flex-col items-start justify-between gap-3 p-4 @[480px]:flex-row @[480px]:items-center">
-                        <div className="flex w-full shrink-[3] items-center justify-between">
-                        <p className="text-white text-base font-medium leading-normal">Offset X</p>
-                        <p className="text-white text-sm font-normal leading-normal @[480px]:hidden">0</p>
-                        </div>
-                        <div className="flex h-4 w-full items-center gap-4">
-                        <div className="flex h-1 flex-1 rounded-sm bg-[#3b4754]">
-                            <div className="h-full w-[32%] rounded-sm bg-white"></div>
-                            <div className="relative"><div className="absolute -left-2 -top-1.5 size-4 rounded-full bg-white"></div></div>
-                        </div>
-                        <p className="text-white text-sm font-normal leading-normal hidden @[480px]:block">0</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div className="@container">
-                    <div className="relative flex w-full flex-col items-start justify-between gap-3 p-4 @[480px]:flex-row @[480px]:items-center">
-                        <div className="flex w-full shrink-[3] items-center justify-between">
-                        <p className="text-white text-base font-medium leading-normal">Offset Y</p>
-                        <p className="text-white text-sm font-normal leading-normal @[480px]:hidden">0</p>
-                        </div>
-                        <div className="flex h-4 w-full items-center gap-4">
-                        <div className="flex h-1 flex-1 rounded-sm bg-[#3b4754]">
-                            <div className="h-full w-[32%] rounded-sm bg-white"></div>
-                            <div className="relative"><div className="absolute -left-2 -top-1.5 size-4 rounded-full bg-white"></div></div>
-                        </div>
-                        <p className="text-white text-sm font-normal leading-normal hidden @[480px]:block">0</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="@container">
-                    <div className="relative flex w-full flex-col items-start justify-between gap-3 p-4 @[480px]:flex-row @[480px]:items-center">
-                        <div className="flex w-full shrink-[3] items-center justify-between">
-                        <p className="text-white text-base font-medium leading-normal">Opacity</p>
-                        <p className="text-white text-sm font-normal leading-normal @[480px]:hidden">100%</p>
-                        </div>
-                        <div className="flex h-4 w-full items-center gap-4">
-                        <div className="flex h-1 flex-1 rounded-sm bg-[#3b4754]">
-                            <div className="h-full w-[32%] rounded-sm bg-white"></div>
-                            <div className="relative"><div className="absolute -left-2 -top-1.5 size-4 rounded-full bg-white"></div></div>
-                        </div>
-                        <p className="text-white text-sm font-normal leading-normal hidden @[480px]:block">100%</p>
-                        </div>
-                    </div>
+                            {mode}
+                            <input type="radio" className="invisible absolute" name="blend-mode" />
+                        </label>
+                    ))}
                 </div>
             </div>
 
