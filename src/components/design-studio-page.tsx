@@ -4,6 +4,8 @@ import { ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Button } from './ui/button';
+import { Switch } from './ui/switch';
+import { Label } from './ui/label';
 
 export function DesignStudioPage() {
     const router = useRouter();
@@ -56,19 +58,15 @@ export function DesignStudioPage() {
                         />
                     </label>
                 </div>
-                <div className="flex justify-stretch">
-                  <div className="flex flex-1 gap-3 flex-wrap px-4 py-3 justify-between">
-                    <button
-                      className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#283039] text-white text-sm font-bold leading-normal tracking-[0.015em]"
+                <div className="flex items-center gap-4 bg-[#111418] px-4 min-h-14 justify-between">
+                  <p className="text-white text-base font-normal leading-normal flex-1 truncate">Lock Element</p>
+                  <div className="shrink-0">
+                    <label
+                      className="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-[#283039] p-0.5 has-[:checked]:justify-end has-[:checked]:bg-[#0d80f2]"
                     >
-                      <span className="truncate">Zoom &amp; Pan</span>
-                    </button>
-                    <button
-                      onClick={handleCreate}
-                      className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#0d80f2] text-white text-sm font-bold leading-normal tracking-[0.015em]"
-                    >
-                      <span className="truncate">Create Product</span>
-                    </button>
+                      <div className="h-full w-[27px] rounded-full bg-white shadow-[0_3px_8px_rgba(0,0,0,0.15),0_3px_1px_rgba(0,0,0,0.06)]"></div>
+                      <input type="checkbox" className="invisible absolute" />
+                    </label>
                   </div>
                 </div>
             </div>
