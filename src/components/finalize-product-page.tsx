@@ -4,11 +4,14 @@ import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
+import React from 'react';
 
 const collections = ['ALKAMI', "CALI DIVA'S CLUB", 'SKID ROW JOE'];
 
 export function FinalizeProductPage() {
   const router = useRouter();
+  const [previewMode, setPreviewMode] = React.useState('Model');
+
 
   const handleAddToCollection = () => {
     // Logic to add to collection
@@ -63,6 +66,28 @@ export function FinalizeProductPage() {
               <input type="radio" className="invisible absolute" name="collection" />
             </label>
           ))}
+        </div>
+        <h3 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Preview</h3>
+        <div className="flex px-4 py-3">
+            <div className="flex h-10 flex-1 items-center justify-center rounded-lg bg-[#283039] p-1">
+                {['Model', 'Lifestyle', '3D'].map(mode => (
+                     <label
+                        key={mode}
+                        className={`flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal ${previewMode === mode ? 'bg-[#111418] shadow-[0_0_4px_rgba(0,0,0,0.1)] text-white' : 'text-[#9cabba]'}`}
+                    >
+                        <span className="truncate">{mode}</span>
+                        <input type="radio" name="previewMode" className="invisible w-0" value={mode} checked={previewMode === mode} onChange={() => setPreviewMode(mode)} />
+                    </label>
+                ))}
+            </div>
+        </div>
+         <div className="flex w-full grow bg-[#111418] p-4">
+          <div className="w-full gap-1 overflow-hidden bg-[#111418] aspect-[2/3] rounded-lg flex">
+            <div
+              className="w-full bg-center bg-no-repeat bg-cover aspect-auto rounded-none flex-1"
+              style={{ backgroundImage: `url("https://lh3.googleusercontent.com/aida-public/AB6AXuA8hpV5iwOT68o2oJKD41hpwYKRzDyvvoMBHGDJ4ZXflrWGXlKUm7vMJZsiiFB25vKizIVkVWS7FH7bFjkG6GNXDwBzFDJ8q6Iz7mqJc0sNawTsMJrd-kC_VmT56BQAlAvQIl2YVavBc7tpjjO1z8_7JKUTEDV6U3XsfTkO5hiBBfxTwVLErLy_1qmZEKH0kcQIgdDIOWCZIYvuZOZIkffxdzYwA1yRxtvFCH2Odxulzsla3K8uw5-KJUDIsLqsh_tf9jEgPNMwK-M")` }}
+            ></div>
+          </div>
         </div>
         <div className="flex justify-center">
           <div className="flex flex-1 gap-3 max-w-[480px] flex-col items-stretch px-4 py-3">
