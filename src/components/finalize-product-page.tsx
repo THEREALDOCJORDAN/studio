@@ -69,24 +69,26 @@ export function FinalizeProductPage() {
             </label>
           ))}
         </div>
+      </div>
+      <div>
         <div className="flex justify-center">
           <div className="flex flex-1 gap-3 max-w-[480px] flex-col items-stretch px-4 py-3">
             <button
                 onClick={handleAddToCollection}
-              className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#0d80f2] text-white text-sm font-bold leading-normal tracking-[0.015em] w-full"
+              className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-[#0d80f2] text-white text-base font-bold leading-normal tracking-[0.015em] w-full"
             >
               <span className="truncate">Add to Collection</span>
             </button>
             <button
               onClick={handleCreateNewCollection}
-              className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#283039] text-white text-sm font-bold leading-normal tracking-[0.015em] w-full"
+              className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-[#283039] text-white text-base font-bold leading-normal tracking-[0.015em] w-full"
             >
-              <span className="truncate">Create New Collection</span>
+              <span className="truncate">Create Animated Version</span>
             </button>
           </div>
         </div>
+        <div className="h-5 bg-[#111418]"></div>
       </div>
-      <div><div className="h-5 bg-[#111418]"></div></div>
     </div>
   );
 }
