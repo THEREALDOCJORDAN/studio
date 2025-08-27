@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Play } from 'lucide-react';
 import React, { useState } from 'react';
 
 const collections = ['ALKAMI', "CALI DIVA'S CLUB", 'SKID ROW JOE'];
@@ -29,6 +29,7 @@ export function FinalizeProductPage() {
   return (
     <div
       className="relative flex size-full min-h-screen flex-col bg-[#111418] dark justify-between group/design-root overflow-x-hidden"
+      style={{'--select-button-svg': `url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724px%27 height=%2724px%27 fill=%27rgb(156,171,186)%27 viewBox=%270 0 256 256%27%3e%3cpath d=%27M181.66,170.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,212.69l42.34-42.35A8,8,0,0,1,181.66,170.34Zm-96-84.68L128,43.31l42.34,42.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,85.66Z%27%3e%3c/path%3e%3c/svg%3e')`}}
     >
       <div>
         <div className="flex items-center bg-[#111418] p-4 pb-2 justify-between">
@@ -154,6 +155,24 @@ export function FinalizeProductPage() {
                     </select>
                   </label>
                 </div>
+                <h3 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Animation Preview</h3>
+                <div className="p-4">
+                  <div
+                    className="relative flex items-center justify-center bg-white bg-cover bg-center aspect-video rounded-lg p-4"
+                    style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuBxOHFI2CcV9ZBUa0Ox9SKvlRZjtpiWGZ4KlftyRYYBYMh8tcToj_NYTnfvwPz7n5KMSu4xksbIJ-e_yAFYJP9IvGTvQKVaO3QEa2NDs6ZSKIwwwz9EfjRNo2_rZc9GXMAr1oroy_QFp5X64bKobg6ZOLLwi1d7K3GdG1kd4pwxJWT8kYoVaaw3riGbPNyfrh_KHkUJuprLuxcm-pceF174-8KnNNSTOUMhi-Mo06SpqmwklWTJmyv4kFKSK98vM9qLOAuTuSPIFm8")'}}
+                  >
+                    <button className="flex shrink-0 items-center justify-center rounded-full size-16 bg-black/40 text-white">
+                        <Play className="fill-current" />
+                    </button>
+                  </div>
+                </div>
+                <div className="flex px-4 py-3">
+                  <button
+                    className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 flex-1 bg-[#283039] text-white text-sm font-bold leading-normal tracking-[0.015em]"
+                  >
+                    <span className="truncate">Regenerate Preview</span>
+                  </button>
+                </div>
                 <div className="flex px-4 py-3">
                   <button
                     className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-[#0d80f2] text-white text-base font-bold leading-normal tracking-[0.015em]"
@@ -171,4 +190,3 @@ export function FinalizeProductPage() {
     </div>
   );
 }
-
