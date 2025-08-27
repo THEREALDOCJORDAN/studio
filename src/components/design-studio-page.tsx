@@ -80,18 +80,29 @@ export function DesignStudioPage() {
                         />
                     </label>
                 </div>
+                <div className="flex justify-stretch">
+                    <div className="flex flex-1 gap-3 flex-wrap px-4 py-3 justify-between">
+                        <button
+                            className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#283039] text-white text-sm font-bold leading-normal tracking-[0.015em]"
+                        >
+                            <span className="truncate">Undo</span>
+                        </button>
+                        <button
+                            className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#283039] text-white text-sm font-bold leading-normal tracking-[0.015em]"
+                        >
+                            <span className="truncate">Redo</span>
+                        </button>
+                    </div>
+                </div>
             </div>
 
             <div>
-                <div className="flex justify-stretch">
-                    <div className="flex flex-1 gap-3 flex-wrap px-4 py-3 justify-between">
-                        <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-[#0d80f2] text-white text-base font-bold leading-normal tracking-[0.015em]">
-                            <span className="truncate">Create Product</span>
-                        </button>
-                        <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-[#283039] text-white text-base font-bold leading-normal tracking-[0.015em]">
-                            <span className="truncate">Save Design</span>
-                        </button>
-                    </div>
+                <div className="flex px-4 py-3">
+                    <button
+                        onClick={handleCreate}
+                        className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-[#0d80f2] text-white text-base font-bold leading-normal tracking-[0.015em]">
+                        <span className="truncate">Create Product</span>
+                    </button>
                 </div>
                 <div className="h-5 bg-[#111418]"></div>
             </div>
