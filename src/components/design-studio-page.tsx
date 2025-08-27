@@ -7,12 +7,14 @@ import { useState } from 'react';
 export function DesignStudioPage() {
     const router = useRouter();
     const [activeTab, setActiveTab] = useState('Text');
+    const [activeDesignArea, setActiveDesignArea] = useState('Front');
 
     const handleCreate = () => {
         router.push('/finalize-product');
     }
 
     const tabs = ['Text', 'Image', 'Patterns', 'Color', 'Explore', 'Seasonal & Holiday Styles'];
+    const designAreas = ['Front', 'Back', 'Sleeves'];
     
     return (
         <div
@@ -57,6 +59,32 @@ export function DesignStudioPage() {
                         className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#3b4754] bg-[#1b2127] focus:border-[#3b4754] h-14 placeholder:text-[#9cabba] p-[15px] text-base font-normal leading-normal"
                         />
                     </label>
+                </div>
+
+                <h3 className="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Design Areas</h3>
+                <div className="pb-3">
+                    <div className="flex border-b border-[#3b4754] px-4 gap-8">
+                        {designAreas.map(area => (
+                        <button
+                            key={area}
+                            onClick={() => setActiveDesignArea(area)}
+                            className={`flex flex-col items-center justify-center border-b-[3px] pb-[13px] pt-4 whitespace-nowrap ${activeDesignArea === area ? 'border-b-white text-white' : 'border-b-transparent text-[#9cabba]'}`}
+                        >
+                            <p className={`text-sm font-bold leading-normal tracking-[0.015em]`}>{area}</p>
+                        </button>
+                        ))}
+                    </div>
+                </div>
+                <div className="flex items-center gap-4 bg-[#111418] px-4 min-h-14 justify-between">
+                    <p className="text-white text-base font-normal leading-normal flex-1 truncate">Apply to All Areas</p>
+                    <div className="shrink-0">
+                        <label
+                        className="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-[#283039] p-0.5 has-[:checked]:justify-end has-[:checked]:bg-[#0d80f2]"
+                        >
+                        <div className="h-full w-[27px] rounded-full bg-white" style={{boxShadow: 'rgba(0, 0, 0, 0.15) 0px 3px 8px, rgba(0, 0, 0, 0.06) 0px 3px 1px'}}></div>
+                        <input type="checkbox" className="invisible absolute" />
+                        </label>
+                    </div>
                 </div>
             </div>
 
